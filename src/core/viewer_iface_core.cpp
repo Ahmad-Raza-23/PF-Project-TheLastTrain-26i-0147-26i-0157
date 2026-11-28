@@ -1,15 +1,15 @@
 #include "viewer_iface.h"//renderDashboard,MAX_ENERGY
-#include "util.h"//NUM_FLOORS,ROOMS_PER_FLOOR
+#include "util.h"//for NUM_FLOORS,ROOMS_PER_FLOOR
 #include <iostream>
 using namespace std;
 
 //prints the name of an item from its symbol
 void printItemName(char sym){  //symbol
- if(sym==ENT_MASTER_KEY)//M
+ if(sym==ENT_MASTER_KEY)//<
   cout<<"Master Key";
- else if(sym==ENT_ENERGY_PACK)//E
+ else if(sym==ENT_ENERGY_PACK)//)
   cout<<"Energy Pack";
- else if(sym==ENT_EMERGENCY_TOOLKIT)//T
+ else if(sym==ENT_EMERGENCY_TOOLKIT)//  //
   cout<<"Emergency Toolkit";
  else if(sym==ENT_CLUE_4)//4
   cout<<"Clue Digit 4";
@@ -17,25 +17,25 @@ void printItemName(char sym){  //symbol
   cout<<"Clue Digit 2";
  else if(sym==ENT_CLUE_7)//7
   cout<<"Clue Digit 7";
- else if(sym==ENT_FUSE)//F
+ else if(sym==ENT_FUSE)//*
   cout<<"Fuse";
- else if(sym==ENT_CAT)//C
+ else if(sym==ENT_CAT)//~
   cout<<"Cat";
- else if(sym==ENT_CONTROL_PANEL)//P
+ else if(sym==ENT_CONTROL_PANEL)//;
   cout<<"Control Panel";
- else if(sym==ENT_LIFT_PASS)//L
+ else if(sym==ENT_LIFT_PASS)//(
   cout<<"Lift Pass";
- else if(sym==ENT_PASSENGER)//@ or P
+ else if(sym==ENT_PASSENGER)//!
   cout<<"Injured Passenger";
- else if(sym==ENT_MEDICAL_KIT)//+ or K
+ else if(sym==ENT_MEDICAL_KIT)//%
   cout<<"Medical Kit";
- else if(sym==ENT_EMERGENCY_CARD)//A
+ else if(sym==ENT_EMERGENCY_CARD)//$
   cout<<"Emergency Access Card";
- else if(sym==ENT_CABINET_TRAIN_KEY)//K or Y
+ else if(sym==ENT_CABINET_TRAIN_KEY)//^
   cout<<"Cabinet / Train Key";
- else if(sym==ENT_CAT_CARRIER)//B
+ else if(sym==ENT_CAT_CARRIER)//@
   cout<<"Cat Carrier";
- else if(sym==ENT_OBSERVATION_TOKEN)//O
+ else if(sym==ENT_OBSERVATION_TOKEN)//&
   cout<<"Observation Token";
  else
   cout<<"Unknown item";}
@@ -50,15 +50,15 @@ void renderDashboard(int playerFloor,int playerRoom,int energy,int time,int scor
  cout<<"Inventory("<<inventoryCount<<"/"<<MAX_INVENTORY_CAPACITY<<"):\n";//rem/total
  if(inventoryCount == 0){
   cout<<"empty\n";}//no items
- for(int i=0;i<inventoryCount;i++){
+ for(int i=0;i<inventoryCount&&i<MAX_ENTITIES_PER_ROOM;i++){
   cout<<" "<<inventory[i]<<" ";
   printItemName(inventory[i]);
   cout<<"\n";}}
 void renderRoomDetails(int floor,int room,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount){
- cout<<"\nRoom F"<<floor<<"-R"<<room<<"\n";
  if(floor<1 || floor>NUM_FLOORS || room<1 || room>ROOMS_PER_FLOOR){ //check boundaries
   cout<<"Invalid room.\n";
   return;}
+  cout<<"\nRoom F"<<floor<<"-R"<<room<<"\n";
  if(entityCount<=0){   //number of items
   cout<<"Nothing here.\n";
   return;}                      //limit
@@ -70,9 +70,9 @@ void renderRoomDetails(int floor,int room,const char roomEntities[NUM_FLOORS][RO
   cout<<"\n";}}
   //map of building
 void renderAsciiBuilding(int playerFloor,int playerRoom){
-  cout<<"BUILDING MAP\n";
+  cout<<"\nBUILDING MAP\n";
   for(int f=NUM_FLOORS;f>=1;f--){          // top floor first i-e 4321
-  cout<<"Floor"<<":"<<f;
+  cout<<"Floor"<<f<<":";
   for(int r=1;r<=ROOMS_PER_FLOOR;r++){   //1234
    if(f==playerFloor && r==playerRoom){
     cout<<"[YOU]";}//print player's location
@@ -81,7 +81,7 @@ void renderAsciiBuilding(int playerFloor,int playerRoom){
     cout<<"\n";}}
     //to do list
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]){
- cout<<"OBJECTIVES\n";    //true or false because bool
+ cout<<"\nOBJECTIVES\n";    //true or false because bool
  cout<<(objectives[OBJ_MASTER_KEY]?"[X]":"[ ]")<<"Master Key collected\n";
  cout<<(objectives[OBJ_CLUE_4]?"[X]":"[ ]")<<"Clue digit 4 found\n";
  cout<<(objectives[OBJ_CLUE_2]?"[X]":"[ ]")<<"Clue digit 2 found\n";
