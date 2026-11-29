@@ -9,7 +9,8 @@ int clampInt(int val, int minVal, int maxVal)
 {
 if ( val < minVal)
      return minVal;
-if ( val >  minVal)
+if ( val >  maxVal)
+     return maxVal;
      return val;     
 }
 
