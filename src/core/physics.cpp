@@ -66,16 +66,16 @@ bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount,cha
     return true;}
     return false;}
 bool addItem(char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount, char itemSymbol){ 
-  if(inventoryCount>=MAX_INVENTORY_CAPACITY)//max capacity=10
-    return false;
+  if(inventoryCount>=MAX_INVENTORY_CAPACITY){//max capacity=10
+    return false;}
     inventory[inventoryCount]=itemSymbol;//add items in array
     inventoryCount++;
 return true;}
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount,char itemSymbol){
  for(int i=0;i<inventoryCount;i++){
     if(inventory[i]==itemSymbol){//if the item is present here
-     for(int j=i;j<inventoryCount-1;j++)
-      inventory[j]=inventory[j + 1];   //shifts left
+     for(int j=i;j<inventoryCount-1;j++){
+      inventory[j]=inventory[j + 1];}   //shifts left
       inventoryCount--;//decrement
       return true;}}
     return false;}//if item is not found,it returns false
