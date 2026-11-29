@@ -1,0 +1,33 @@
+n
+1 1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+move F1-R2
+move F1-R1
+ 

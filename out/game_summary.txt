@@ -1,0 +1,56 @@
+===========================================
+ THE LAST TRAIN - FINAL SESSION REPORT
+===========================================
+RESULT           : DEFEAT
+REASON           : Time ran out
+FINAL SCORE      : 0 / 520
+REMAINING ENERGY : 25 / 100
+REMAINING TIME   : 0 / 50
+
+OBJECTIVES CHECKLIST
+  [ ] Master Key Collected (+10)
+  [ ] Clue Digit 4 Found (+10)
+  [ ] Clue Digit 2 Found (+10)
+  [ ] Clue Digit 7 Found (+10)
+  [ ] Cabinet Unlocked (Code 427) (+30)
+  [ ] Train Key Acquired (+10)
+  [ ] Passenger Rescued (F4-R1) (+100)
+  [ ] Cat Secured (F3-R3) (+100)
+  [ ] Fuse Installed at Panel (F3-R4) (+20)
+  [ ] Lift Pass Collected (F3-R4) (+20)
+  [ ] Train Prepared & Boarded (F5-R2) (+100)
+  [ ] Full Mission Victory Bonus (+100)
+OBJECTIVES COMPLETED: 0 / 12  (points from checklist: 0)
+
+SESSION AUDIT (25 commands)
+  1. move OK | F1-R2 | E=97 T=48 Score=0
+  2. move OK | F1-R1 | E=94 T=46 Score=0
+  3. move OK | F1-R2 | E=91 T=44 Score=0
+  4. move OK | F1-R1 | E=88 T=42 Score=0
+  5. move OK | F1-R2 | E=85 T=40 Score=0
+  6. move OK | F1-R1 | E=82 T=38 Score=0
+  7. move OK | F1-R2 | E=79 T=36 Score=0
+  8. move OK | F1-R1 | E=76 T=34 Score=0
+  9. move OK | F1-R2 | E=73 T=32 Score=0
+  10. move OK | F1-R1 | E=70 T=30 Score=0
+  11. move OK | F1-R2 | E=67 T=28 Score=0
+  12. move OK | F1-R1 | E=64 T=26 Score=0
+  13. move OK | F1-R2 | E=61 T=24 Score=0
+  14. move OK | F1-R1 | E=58 T=22 Score=0
+  15. move OK | F1-R2 | E=55 T=20 Score=0
+  16. move OK | F1-R1 | E=52 T=18 Score=0
+  17. move OK | F1-R2 | E=49 T=16 Score=0
+  18. move OK | F1-R1 | E=46 T=14 Score=0
+  19. move OK | F1-R2 | E=43 T=12 Score=0
+  20. move OK | F1-R1 | E=40 T=10 Score=0
+  21. move OK | F1-R2 | E=37 T=8 Score=0
+  22. move OK | F1-R1 | E=34 T=6 Score=0
+  23. move OK | F1-R2 | E=31 T=4 Score=0
+  24. move OK | F1-R1 | E=28 T=2 Score=0
+  25. move OK | F1-R2 | E=25 T=0 Score=0
+
+Session audit:
+Result: DEFEAT
+Valid actions: 25
+Rejected actions: 0
+Total actions tried: 25
