@@ -37,7 +37,7 @@ bool loadBuildingMap( const char* filename,
                                 {
                                     horizontalConn[f][g]=CONN_NONE;
                                 }
-                            for (int r=0; ROOMS_PER_FLOOR;r++)
+                            for (int r=0; r < ROOMS_PER_FLOOR;r++)
                                 {
                                     entityCounts[f][r]=0;
                                     for ( int e=0;e<MAX_ENTITIES_PER_ROOM;e++)
