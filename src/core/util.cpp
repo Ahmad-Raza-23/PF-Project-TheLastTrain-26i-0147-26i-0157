@@ -8,10 +8,10 @@ using namespace std;
 int clampInt(int val, int minVal, int maxVal)
 {
 if ( val < minVal)
-     return minVal;
+    return minVal;
 if ( val >  maxVal)
-     return maxVal;
-     return val;     
+    return maxVal;
+return val;     
 }
 
 // removes spaces/tabs/newlines/from both ends of C-string(in place)

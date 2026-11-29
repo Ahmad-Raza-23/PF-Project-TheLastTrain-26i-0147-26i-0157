@@ -5,6 +5,7 @@
 #include "viewer_iface.h"
 #include "util.h"
 #include <iostream>
+#include <cstdio>
 #include <fstream>  //reads and writes from file
 using namespace std;
 
@@ -152,6 +153,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time,
                                                   objectives, score, roomEntities,
                                                   entityCounts[playerFloor - 1][playerRoom - 1]);
         if (actionOk){
+                applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
                 addItem(inventory, inventoryCount, ENT_CABINET_TRAIN_KEY);}}   // Train Key goes into the inventory
                 
         else if (stringEquals(command, "quit")){
@@ -167,6 +169,12 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time,
 
         // Session audit counters
         if (actionTried){
+            char entry[MAX_LINE_LEN];
+            snprintf(entry, sizeof(entry),
+            "%s %s | F%d-R%d | E=%d T=%d Score=%d",
+            command, actionOk ? "OK" : "REJECTED",
+            playerFloor, playerRoom, energy, time, score);
+            recordAuditEntry(entry);
             if (actionOk)
                 validActions++;
             else
@@ -188,6 +196,9 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time,
         cout << "\n*** MISSION FAILED: you ran out of "
              << (energy <= 0 ? "Energy" : "Time") << ". ***\n";}
     cout << "Final score: " << score << "\n";
+
+    if (outcome == 2 || outcome == 3)
+    return;
 
     finishReport(outcome, score, energy, time, objectives, validActions, rejectedActions);
     cout << "Summary written to out/game_summary.txt\n";}
@@ -213,7 +224,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
 
     if (targetFloor == currentFloor){
         char connType = CONN_NONE;
-        if (!isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom,
+        if (!isDirectlyConnected(currentFloor-1, currentRoom-1, targetFloor-1, targetRoom-1,
                                  horizontalConn, connType)){
             cout << "There is no direct way to that room.\n";
             return false;}

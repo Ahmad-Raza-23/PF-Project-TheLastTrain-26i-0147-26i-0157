@@ -50,7 +50,7 @@ void renderDashboard(int playerFloor,int playerRoom,int energy,int time,int scor
  cout<<"Inventory("<<inventoryCount<<"/"<<MAX_INVENTORY_CAPACITY<<"):\n";//rem/total
  if(inventoryCount == 0){
   cout<<"empty\n";}//no items
- for(int i=0;i<inventoryCount&&i<MAX_ENTITIES_PER_ROOM;i++){
+ for(int i=0;i<inventoryCount&&i<MAX_INVENTORY_CAPACITY;i++){
   cout<<" "<<inventory[i]<<" ";
   printItemName(inventory[i]);
   cout<<"\n";}}
